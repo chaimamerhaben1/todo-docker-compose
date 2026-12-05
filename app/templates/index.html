@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liste de tâches - Docker Compose</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; margin-bottom: 24px; }
+    input[type="text"] { flex: 1; padding: 10px; font-size: 16px; }
+    button { padding: 10px 16px; font-size: 16px; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #ddd; }
+    .delete-btn { background: #d9534f; color: #fff; border: none; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+  <h1>Liste de tâches</h1>
+  <form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Nouvelle tâche..." required />
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <ul>
+    {% for task in tasks %}
+      <li>
+        <span>{{ task[1] }}</span>
+        <form action="/delete/{{ task[0] }}" method="POST" style="margin: 0;">
+          <button type="submit" class="delete-btn">Supprimer</button>
+        </form>
+      </li>
+    {% else %}
+      <li>Aucune tâche enregistrée.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
